@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ЛЯ-ПО-ТА — галактика промыслов</title>
+  <meta name="description" content="ЛЯ-ПО-ТА — тёплый 3D соулслайк-платформер про глиняного Ляпа, который возвращает трём планетам украденные зёрна красоты. Играбельное демо, четыре состояния глины и ремесленные мини-игры.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23b4552d'/%3E%3Cpath d='M32 12c9 8 15 15 15 23a15 15 0 0 1-30 0c0-8 6-15 15-23Z' fill='%23f4ead8'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Golos+Text:wght@400;500;600;700&family=Prata&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+  <div class="grain" aria-hidden="true"></div>
+
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="icon-grain" viewBox="0 0 24 24"><path d="M12 2.4C8.2 6.2 5.2 9.7 5.2 14a6.8 6.8 0 0 0 13.6 0c0-4.3-3-7.8-6.8-11.6Z" fill="currentColor"/><path d="M12 8.2v9.2M9.4 12.2c1.1.3 1.9 1.1 2.2 2.2" fill="none" stroke="#fff8ec" stroke-opacity=".65" stroke-width="1.1" stroke-linecap="round"/></symbol>
+      <symbol id="icon-star" viewBox="0 0 24 24"><path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.6-5.9-3.2-5.9 3.2 1.2-6.6-4.8-4.6 6.6-.9 2.9-6Z" fill="currentColor"/></symbol>
+      <symbol id="icon-grass" viewBox="0 0 24 24"><path d="M12 21c0-5 1.2-9 5-13M12 21c0-4-1-7.2-4.2-10.2M12 21c.2-3 .8-5.8 2.4-8.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+      <symbol id="icon-drop" viewBox="0 0 24 24"><path d="M12 2.4S5.4 10 5.4 14.4a6.6 6.6 0 0 0 13.2 0C18.6 10 12 2.4 12 2.4Z" fill="currentColor"/><path d="M9.2 14.2c.2 1.4 1 2.2 2.2 2.6" fill="none" stroke="#fff8ec" stroke-opacity=".7" stroke-width="1.2" stroke-linecap="round"/></symbol>
+      <symbol id="icon-curl" viewBox="0 0 24 24"><path d="M12.2 12a3 3 0 1 1-3-3 5 5 0 1 1 5 5 7 7 0 1 1-7-7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24"><path d="m4.5 12.5 4.7 4.7L19.7 6.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="icon-reset" viewBox="0 0 24 24"><path d="M4.6 9.2A8 8 0 1 1 4 13.6M4.6 9.2V4.5M4.6 9.2h4.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="icon-next" viewBox="0 0 24 24"><path d="M5 12h13M12 5.5 18.5 12 12 18.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="icon-body" viewBox="0 0 24 24"><path d="M12 3.2c4.6 0 8.2 3.6 8.2 8.2 0 5.2-3.6 9.4-8.2 9.4S3.8 16.6 3.8 11.4c0-4.6 3.6-8.2 8.2-8.2Z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="9" cy="10.6" r="1" fill="currentColor"/><circle cx="15" cy="10.6" r="1" fill="currentColor"/><path d="M9.4 14.6c1.6 1.3 3.6 1.3 5.2 0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+      <symbol id="icon-planet" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.2" fill="none" stroke="currentColor" stroke-width="1.5"/><ellipse cx="12" cy="12" rx="9.6" ry="3.4" fill="none" stroke="currentColor" stroke-width="1.2" transform="rotate(-22 12 12)"/></symbol>
+      <symbol id="icon-museum" viewBox="0 0 24 24"><path d="M3.5 9.5 12 4l8.5 5.5M5.5 10v8M9.5 10v8M14.5 10v8M18.5 10v8M3.5 19.5h17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="icon-spark" viewBox="0 0 24 24"><path d="M12 2.5c.7 5.6 3.9 8.8 9.5 9.5-5.6.7-8.8 3.9-9.5 9.5-.7-5.6-3.9-8.8-9.5-9.5 5.6-.7 8.8-3.9 9.5-9.5Z" fill="currentColor"/></symbol>
+      <symbol id="icon-rain" viewBox="0 0 24 24"><path d="M7 14.5a4 4 0 0 1-.4-8 5.4 5.4 0 0 1 10.4 1.2A3.4 3.4 0 0 1 17 14.5M8 17.5l-1 3M12 17.5l-1 3M16 17.5l-1 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+      <symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+      <symbol id="icon-steam" viewBox="0 0 24 24"><path d="M7.5 19.5c-2-1.6-2-4.2 0-5.8s2-4.2 0-5.8M12 20c-2-1.8-2-4.6 0-6.4s2-4.6 0-6.4M16.5 19.5c-2-1.6-2-4.2 0-5.8s2-4.2 0-5.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+      <symbol id="icon-soot" viewBox="0 0 24 24"><circle cx="7" cy="8" r="1.3" fill="currentColor"/><circle cx="13" cy="5.5" r="1" fill="currentColor"/><circle cx="17.5" cy="9" r="1.5" fill="currentColor"/><circle cx="10" cy="13" r="1.1" fill="currentColor"/><circle cx="16" cy="15.5" r="1.2" fill="currentColor"/><circle cx="6.5" cy="17" r="1" fill="currentColor"/><circle cx="12.5" cy="19.5" r="1.4" fill="currentColor"/><path d="M9 21h7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+
+      <!-- Детали игрушек: голова · туловище · подставка -->
+      <symbol id="toy-head-khokhloma" viewBox="0 0 120 120">
+        <path d="M60 10c22 0 36 14 38 34 1 12-4 20-12 24H34c-8-4-13-12-12-24 2-20 16-34 38-34Z" fill="#3b2317"/>
+        <path d="M60 26c16 0 26 11 26 27 0 18-11 31-26 31S34 71 34 53c0-16 10-27 26-27Z" fill="#e7b56d"/>
+        <path d="M36 44c-6 8-8 18-6 28M84 44c6 8 8 18 6 28" fill="none" stroke="#d9a441" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="50" cy="56" r="3.2" fill="#2b1b16"/><circle cx="70" cy="56" r="3.2" fill="#2b1b16"/>
+        <circle cx="42" cy="66" r="4.4" fill="#c0402c" opacity=".55"/><circle cx="78" cy="66" r="4.4" fill="#c0402c" opacity=".55"/>
+        <path d="M53 70c4 4 10 4 14 0" fill="none" stroke="#7a3a1f" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M60 14c-3 6-8 9-14 9 6 2 11 6 14 12 3-6 8-10 14-12-6 0-11-3-14-9Z" fill="#c0402c"/>
+        <circle cx="60" cy="26" r="2.4" fill="#d9a441"/>
+        <path d="M40 22c-4 2-7 5-8 9M80 22c4 2 7 5 8 9" fill="none" stroke="#d9a441" stroke-width="2" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="toy-head-gzhel" viewBox="0 0 120 120">
+        <path d="M60 10c22 0 36 14 38 34 1 12-4 20-12 24H34c-8-4-13-12-12-24 2-20 16-34 38-34Z" fill="#f2f6fb"/>
+        <path d="M60 10c22 0 36 14 38 34 1 12-4 20-12 24H34c-8-4-13-12-12-24 2-20 16-34 38-34Z" fill="none" stroke="#2f5fa8" stroke-width="3"/>
+        <path d="M60 26c16 0 26 11 26 27 0 18-11 31-26 31S34 71 34 53c0-16 10-27 26-27Z" fill="#fbfdff"/>
+        <path d="M60 26c16 0 26 11 26 27 0 18-11 31-26 31S34 71 34 53c0-16 10-27 26-27Z" fill="none" stroke="#2f5fa8" stroke-width="2"/>
+        <path d="M38 40c-5 8-7 18-5 28M82 40c5 8 7 18 5 28" fill="none" stroke="#2f5fa8" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="50" cy="56" r="3.2" fill="#1f4a8f"/><circle cx="70" cy="56" r="3.2" fill="#1f4a8f"/>
+        <circle cx="42" cy="66" r="4.4" fill="#8fb3dd" opacity=".7"/><circle cx="78" cy="66" r="4.4" fill="#8fb3dd" opacity=".7"/>
+        <path d="M53 70c4 4 10 4 14 0" fill="none" stroke="#1f4a8f" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M60 14c-3 6-8 9-14 9 6 2 11 6 14 12 3-6 8-10 14-12-6 0-11-3-14-9Z" fill="#2f5fa8"/>
+        <circle cx="60" cy="26" r="2.4" fill="#f2f6fb"/>
+      </symbol>
+      <symbol id="toy-head-dymka" viewBox="0 0 120 120">
+        <path d="M60 10c22 0 36 14 38 34 1 12-4 20-12 24H34c-8-4-13-12-12-24 2-20 16-34 38-34Z" fill="#f7f1e3"/>
+        <path d="M60 10c22 0 36 14 38 34 1 12-4 20-12 24H34c-8-4-13-12-12-24 2-20 16-34 38-34Z" fill="none" stroke="#c8452f" stroke-width="3"/>
+        <path d="M60 26c16 0 26 11 26 27 0 18-11 31-26 31S34 71 34 53c0-16 10-27 26-27Z" fill="#fffaf0"/>
+        <path d="M60 26c16 0 26 11 26 27 0 18-11 31-26 31S34 71 34 53c0-16 10-27 26-27Z" fill="none" stroke="#c8452f" stroke-width="2"/>
+        <path d="M38 40c-5 8-7 18-5 28M82 40c5 8 7 18 5 28" fill="none" stroke="#c8452f" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="50" cy="56" r="3.2" fill="#3a2a20"/><circle cx="70" cy="56" r="3.2" fill="#3a2a20"/>
+        <circle cx="42" cy="66" r="4.8" fill="#e08a2e" opacity=".75"/><circle cx="78" cy="66" r="4.8" fill="#e08a2e" opacity=".75"/>
+        <path d="M53 70c4 4 10 4 14 0" fill="none" stroke="#c8452f" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="46" cy="24" r="2.6" fill="#e08a2e"/><circle cx="60" cy="18" r="2.6" fill="#5d7d4a"/><circle cx="74" cy="24" r="2.6" fill="#3f6f9c"/>
+        <circle cx="54" cy="32" r="2" fill="#c8452f"/><circle cx="68" cy="32" r="2" fill="#c8452f"/>
+      </symbol>
+
+      <symbol id="toy-body-khokhloma" viewBox="0 0 120 120">
+        <path d="M45 8h30c4 0 7 3 8 7l4 18c5 22 9 45 11 63 1 6-3 10-9 10H31c-6 0-10-4-9-10 2-18 6-41 11-63l4-18c1-4 4-7 8-7Z" fill="#3b2317"/>
+        <path d="M45 8h30c4 0 7 3 8 7l4 18c5 22 9 45 11 63 1 6-3 10-9 10H31c-6 0-10-4-9-10 2-18 6-41 11-63l4-18c1-4 4-7 8-7Z" fill="none" stroke="#241309" stroke-width="2"/>
+        <path d="M46 10c2 7 7 11 14 11s12-4 14-11" fill="#e7b56d" stroke="#d9a441" stroke-width="2"/>
+        <path d="M42 44c-8 6-10 16-8 26M78 44c8 6 10 16 8 26" fill="none" stroke="#d9a441" stroke-width="3" stroke-linecap="round"/>
+        <path d="M60 40c-6 8-6 18 0 26 6-8 6-18 0-26Z" fill="#c0402c"/>
+        <path d="M60 66c-4 6-4 14 0 20 4-6 4-14 0-20Z" fill="#d9a441"/>
+        <circle cx="44" cy="82" r="4" fill="#c0402c"/><circle cx="76" cy="82" r="4" fill="#c0402c"/>
+        <circle cx="38" cy="96" r="3" fill="#d9a441"/><circle cx="82" cy="96" r="3" fill="#d9a441"/>
+        <path d="M27 106c14 6 52 6 66 0" fill="none" stroke="#d9a441" stroke-width="2.4" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="toy-body-gzhel" viewBox="0 0 120 120">
+        <path d="M45 8h30c4 0 7 3 8 7l4 18c5 22 9 45 11 63 1 6-3 10-9 10H31c-6 0-10-4-9-10 2-18 6-41 11-63l4-18c1-4 4-7 8-7Z" fill="#fbfdff"/>
+        <path d="M45 8h30c4 0 7 3 8 7l4 18c5 22 9 45 11 63 1 6-3 10-9 10H31c-6 0-10-4-9-10 2-18 6-41 11-63l4-18c1-4 4-7 8-7Z" fill="none" stroke="#2f5fa8" stroke-width="2.4"/>
+        <path d="M46 10c2 7 7 11 14 11s12-4 14-11" fill="#e8f1fb" stroke="#2f5fa8" stroke-width="2"/>
+        <path d="M42 44c-8 6-10 16-8 26M78 44c8 6 10 16 8 26" fill="none" stroke="#2f5fa8" stroke-width="3" stroke-linecap="round"/>
+        <path d="M60 40c-6 8-6 18 0 26 6-8 6-18 0-26Z" fill="#2f5fa8"/>
+        <path d="M60 66c-4 6-4 14 0 20 4-6 4-14 0-20Z" fill="#8fb3dd"/>
+        <circle cx="44" cy="82" r="4" fill="#2f5fa8"/><circle cx="76" cy="82" r="4" fill="#2f5fa8"/>
+        <circle cx="38" cy="96" r="3" fill="#8fb3dd"/><circle cx="82" cy="96" r="3" fill="#8fb3dd"/>
+        <path d="M27 106c14 6 52 6 66 0" fill="none" stroke="#2f5fa8" stroke-width="2.4" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="toy-body-dymka" viewBox="0 0 120 120">
+        <path d="M45 8h30c4 0 7 3 8 7l4 18c5 22 9 45 11 63 1 6-3 10-9 10H31c-6 0-10-4-9-10 2-18 6-41 11-63l4-18c1-4 4-7 8-7Z" fill="#fffaf0"/>
+        <path d="M45 8h30c4 0 7 3 8 7l4 18c5 22 9 45 11 63 1 6-3 10-9 10H31c-6 0-10-4-9-10 2-18 6-41 11-63l4-18c1-4 4-7 8-7Z" fill="none" stroke="#c8452f" stroke-width="2.4"/>
+        <path d="M46 10c2 7 7 11 14 11s12-4 14-11" fill="#f2c7a0" stroke="#c8452f" stroke-width="2"/>
+        <path d="M42 44c-8 6-10 16-8 26M78 44c8 6 10 16 8 26" fill="none" stroke="#c8452f" stroke-width="3" stroke-linecap="round"/>
+        <path d="M60 40c-6 8-6 18 0 26 6-8 6-18 0-26Z" fill="#e08a2e"/>
+        <path d="M60 66c-4 6-4 14 0 20 4-6 4-14 0-20Z" fill="#5d7d4a"/>
+        <circle cx="44" cy="82" r="4" fill="#c8452f"/><circle cx="76" cy="82" r="4" fill="#3f6f9c"/>
+        <circle cx="38" cy="96" r="3" fill="#e08a2e"/><circle cx="82" cy="96" r="3" fill="#5d7d4a"/>
+        <path d="M27 106c14 6 52 6 66 0" fill="none" stroke="#c8452f" stroke-width="2.4" stroke-linecap="round"/>
+      </symbol>
+
+      <symbol id="toy-base-khokhloma" viewBox="0 0 120 40">
+        <ellipse cx="60" cy="30" rx="42" ry="9" fill="#2b180f"/>
+        <path d="M20 24c8-5 72-5 80 0 3 2 3 6 0 8-8 5-72 5-80 0-3-2-3-6 0-8Z" fill="#3b2317" stroke="#241309" stroke-width="2"/>
+        <path d="M26 27c10 3 58 3 68 0" fill="none" stroke="#d9a441" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="40" cy="30" r="1.8" fill="#c0402c"/><circle cx="60" cy="31" r="1.8" fill="#c0402c"/><circle cx="80" cy="30" r="1.8" fill="#c0402c"/>
+      </symbol>
+      <symbol id="toy-base-gzhel" viewBox="0 0 120 40">
+        <ellipse cx="60" cy="30" rx="42" ry="9" fill="#cfe0f4"/>
+        <path d="M20 24c8-5 72-5 80 0 3 2 3 6 0 8-8 5-72 5-80 0-3-2-3-6 0-8Z" fill="#fbfdff" stroke="#2f5fa8" stroke-width="2"/>
+        <path d="M26 27c10 3 58 3 68 0" fill="none" stroke="#2f5fa8" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="40" cy="30" r="1.8" fill="#2f5fa8"/><circle cx="60" cy="31" r="1.8" fill="#2f5fa8"/><circle cx="80" cy="30" r="1.8" fill="#2f5fa8"/>
+      </symbol>
+      <symbol id="toy-base-dymka" viewBox="0 0 120 40">
+        <ellipse cx="60" cy="30" rx="42" ry="9" fill="#e9d9bd"/>
+        <path d="M20 24c8-5 72-5 80 0 3 2 3 6 0 8-8 5-72 5-80 0-3-2-3-6 0-8Z" fill="#fffaf0" stroke="#c8452f" stroke-width="2"/>
+        <path d="M26 27c10 3 58 3 68 0" fill="none" stroke="#c8452f" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="40" cy="30" r="1.8" fill="#e08a2e"/><circle cx="60" cy="31" r="1.8" fill="#5d7d4a"/><circle cx="80" cy="30" r="1.8" fill="#3f6f9c"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#top" aria-label="ЛЯ-ПО-ТА, на главную">
+        <span class="logo-mark" aria-hidden="true"></span>
+        <span class="logo-text">ЛЯ-ПО-ТА<small>галактика промыслов</small></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="siteNav">
+        <span class="nav-toggle-lines" aria-hidden="true"></span>
+        <span class="nav-toggle-text">Меню</span>
+      </button>
+      <nav class="site-nav" id="siteNav" aria-label="Основная навигация">
+        <a href="#about">Что это</a>
+        <a href="#body">Тело</a>
+        <a href="#pattern">Узор</a>
+        <a href="#toys">Игрушки</a>
+        <a href="#museum">Музей</a>
+        <a href="#planets">Планеты</a>
+        <a class="nav-cta" href="#body">Потрогать глину</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow reveal">3D соулслайк-платформер · играбельное демо</p>
+          <h1 class="hero-title reveal">ЛЯ<span class="dash">-</span>ПО<span class="dash">-</span>ТА</h1>
+          <p class="hero-sub reveal">галактика промыслов</p>
+          <p class="hero-promise reveal">Красоту не выдают.<br><em>Её лепят руками.</em></p>
+          <p class="hero-lead reveal">Глиняный Ляп возвращает трём планетам украденные зёрна красоты. Его тело можно перелепить: сухое — прыгает, влажное — катится, липкое — держится, обожжённое — держит удар.</p>
+          <div class="hero-actions reveal">
+            <a class="btn btn-primary" href="#body">Слепить Ляпа <svg class="btn-icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+            <a class="btn btn-ghost" href="#media">Смотреть кадры</a>
+          </div>
+          <p class="scribble reveal" aria-hidden="true">30 секунд — и ты уже лепишь</p>
+          <ul class="hero-meta reveal">
+            <li>9+ и родители</li>
+            <li>демо в разработке</li>
+            <li>без даты релиза</li>
+          </ul>
+        </div>
+
+        <div class="hero-art reveal">
+          <div class="hero-frame">
+            <svg viewBox="0 0 640 760" role="img" aria-labelledby="heroArtTitle heroArtDesc">
+              <title id="heroArtTitle">Ляп на глиняном холме под тремя планетами</title>
+              <desc id="heroArtDesc">Глиняный человечек смотрит на светящееся зерно красоты. Над ним висят планеты Малохоль, Лжега и Домавык.</desc>
+              <defs>
+                <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#2e2533"/><stop offset=".52" stop-color="#4a3033"/><stop offset="1" stop-color="#8a4e3b"/>
+                </linearGradient>
+                <radialGradient id="planetRain" cx="35%" cy="30%" r="78%">
+                  <stop offset="0" stop-color="#a9d8cb"/><stop offset=".55" stop-color="#5b9690"/><stop offset="1" stop-color="#2d5559"/>
+                </radialGradient>
+                <radialGradient id="planetHeat" cx="35%" cy="28%" r="80%">
+                  <stop offset="0" stop-color="#f2b36b"/><stop offset=".55" stop-color="#c96b3c"/><stop offset="1" stop-color="#7f2f26"/>
+                </radialGradient>
+                <radialGradient id="planetSteam" cx="36%" cy="30%" r="78%">
+                  <stop offset="0" stop-color="#c2a1b1"/><stop offset=".6" stop-color="#7d5c70"/><stop offset="1" stop-color="#443346"/>
+                </radialGradient>
+                <radialGradient id="grainGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0" stop-color="#ffd98a" stop-opacity=".95"/><stop offset=".45" stop-color="#f2b95a" stop-opacity=".42"/><stop offset="1" stop-color="#f2b95a" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="hillFront" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#d99364"/><stop offset="1" stop-color="#a95a3e"/>
+                </linearGradient>
+                <filter id="blurGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
+                <clipPath id="clipRain"><circle cx="150" cy="210" r="62"/></clipPath>
+                <clipPath id="clipHeat"><circle cx="505" cy="150" r="48"/></clipPath>
+                <clipPath id="clipSteam"><circle cx="420" cy="300" r="36"/></clipPath>
+              </defs>
+
+              <rect width="640" height="760" fill="url(#sky)"/>
+              <g fill="#f7e7c8" opacity=".8">
+                <circle cx="70" cy="90" r="1.7"/><circle cx="115" cy="58" r="1.1"/><circle cx="230" cy="120" r="1.4"/><circle cx="340" cy="62" r="1.2"/><circle cx="410" cy="110" r="1.8"/><circle cx="560" cy="80" r="1.2"/><circle cx="600" cy="220" r="1.5"/><circle cx="60" cy="300" r="1.1"/><circle cx="260" cy="250" r="1.2"/><circle cx="520" cy="360" r="1.4"/><circle cx="95" cy="430" r="1.1"/><circle cx="580" cy="450" r="1.3"/>
+              </g>
+              <g fill="none" stroke="#f4ead8" stroke-opacity=".14" stroke-dasharray="3 9">
+                <ellipse cx="320" cy="260" rx="280" ry="135" transform="rotate(-8 320 260)"/>
+                <ellipse cx="320" cy="310" rx="235" ry="95" transform="rotate(12 320 310)"/>
+              </g>
+
+              <g>
+                <circle cx="150" cy="210" r="62" fill="url(#planetRain)"/>
+                <g clip-path="url(#clipRain)" stroke="#d8f0e8" stroke-opacity=".55" stroke-width="2.4" stroke-linecap="round">
+                  <path d="M112 174l-8 20M134 160l-7 18M158 172l-8 20M180 158l-7 18M104 208l-8 20M146 204l-7 18M188 202l-8 20M122 238l-7 18M166 238l-8 20"/>
+                </g>
+                <circle cx="150" cy="210" r="62" fill="none" stroke="#f4ead8" stroke-opacity=".2"/>
+              </g>
+
+              <g>
+                <circle cx="505" cy="150" r="48" fill="url(#planetHeat)"/>
+                <g clip-path="url(#clipHeat)" fill="none" stroke="#ffd8a6" stroke-opacity=".65" stroke-width="2" stroke-linecap="round">
+                  <path d="M478 128l12 14-7 10 13 9M514 132l-8 12 9 9-5 13M498 170l10 7"/>
+                </g>
+                <circle cx="505" cy="150" r="48" fill="none" stroke="#f4ead8" stroke-opacity=".22"/>
+                <g fill="none" stroke="#f2b36b" stroke-opacity=".35" stroke-width="2">
+                  <path d="M440 150c8-12 16-12 24 0M546 150c8-12 16-12 24 0"/>
+                </g>
+              </g>
+
+              <g>
+                <circle cx="420" cy="300" r="36" fill="url(#planetSteam)"/>
+                <g clip-path="url(#clipSteam)" fill="none" stroke="#efdce6" stroke-opacity=".55" stroke-width="2" stroke-linecap="round">
+                  <path d="M403 290c9-7 18-2 15 7s-13 8-10 17M424 284c8-5 16 0 13 8"/>
+                </g>
+                <g fill="#2b1e2a" opacity=".5"><circle cx="410" cy="312" r="2"/><circle cx="432" cy="306" r="1.5"/><circle cx="422" cy="322" r="1.3"/></g>
+                <circle cx="420" cy="300" r="36" fill="none" stroke="#f4ead8" stroke-opacity=".2"/>
+              </g>
+
+              <path d="M0 560c110-55 210-58 320-20s210 34 320-10v230H0Z" fill="#7a4337" opacity=".72"/>
+              <path d="M0 620c120-48 230-30 340 8s190 20 300-18v150H0Z" fill="#a85c41"/>
+              <path d="M0 690c130-34 230-16 340 8s190 4 300-20v82H0Z" fill="url(#hillFront)"/>
+              <g fill="#7a4337" opacity=".35">
+                <circle cx="90" cy="706" r="2.2"/><circle cx="130" cy="724" r="1.6"/><circle cx="250" cy="712" r="2"/><circle cx="470" cy="716" r="1.8"/><circle cx="540" cy="700" r="2.2"/><circle cx="600" cy="724" r="1.5"/>
+              </g>
+
+              <g class="hero-lyap">
+                <ellipse cx="320" cy="702" rx="105" ry="13" fill="#6f3a2e" opacity=".38"/>
+                <path d="M320 468c60 0 100 37 105 102 5 70-35 120-105 122-70-2-110-52-105-122 5-65 45-102 105-102Z" fill="#c97a4e" stroke="#8a4a3a" stroke-width="3"/>
+                <path d="M262 560c14-22 34-33 58-33s44 11 58 33c-4 62-24 98-58 99-34-1-54-37-58-99Z" fill="#d98e63" opacity=".55"/>
+                <path d="M250 560c-24-30-24-78 0-112" fill="none" stroke="#c97a4e" stroke-width="19" stroke-linecap="round"/>
+                <path d="M390 560c24-30 24-78 0-112" fill="none" stroke="#c97a4e" stroke-width="19" stroke-linecap="round"/>
+                <circle cx="248" cy="444" r="11" fill="#c97a4e" stroke="#8a4a3a" stroke-width="2.5"/>
+                <circle cx="392" cy="444" r="11" fill="#c97a4e" stroke="#8a4a3a" stroke-width="2.5"/>
+                <ellipse cx="285" cy="688" rx="27" ry="13" fill="#b96943" stroke="#8a4a3a" stroke-width="2.5"/>
+                <ellipse cx="355" cy="688" rx="27" ry="13" fill="#b96943" stroke="#8a4a3a" stroke-width="2.5"/>
+                <g>
+                  <ellipse cx="292" cy="553" rx="13" ry="15" fill="#2b1b16"/>
+                  <ellipse cx="348" cy="553" rx="13" ry="15" fill="#2b1b16"/>
+                  <circle cx="296" cy="548" r="4" fill="#fff8ec"/><circle cx="352" cy="548" r="4" fill="#fff8ec"/>
+                  <path d="M278 528c8-5 18-4 25 2M337 530c8-6 18-7 26-2" fill="none" stroke="#6f3a2e" stroke-width="4" stroke-linecap="round"/>
+                  <path d="M306 590c9 8 19 8 28 0" fill="none" stroke="#6f3a2e" stroke-width="4" stroke-linecap="round"/>
+                  <ellipse cx="270" cy="580" rx="12" ry="7" fill="#b4552d" opacity=".45"/>
+                  <ellipse cx="370" cy="580" rx="12" ry="7" fill="#b4552d" opacity=".45"/>
+                </g>
+                <path d="M320 468c-4-16 2-28 16-34-2 12 4 20 16 24" fill="#b96943" stroke="#8a4a3a" stroke-width="2.5" stroke-linecap="round"/>
+                <g>
+                  <path d="M238 600c-18 6-26 20-24 34 16 6 32 0 40-12" fill="#8f4f39" stroke="#6f3a2e" stroke-width="2"/>
+                  <path d="M222 604c12-2 22 2 28 10" fill="none" stroke="#d9a441" stroke-width="2" stroke-linecap="round"/>
+                  <circle cx="234" cy="626" r="3" fill="#d9a441"/>
+                </g>
+              </g>
+
+              <g>
+                <circle cx="320" cy="392" r="74" fill="url(#grainGlow)" filter="url(#blurGlow)"/>
+                <circle cx="320" cy="392" r="42" fill="url(#grainGlow)" opacity=".8"/>
+                <path d="M320 350c20 20 32 38 32 55 0 20-15 35-32 35s-32-15-32-35c0-17 12-35 32-55Z" fill="#f2c14e" stroke="#c98a2e" stroke-width="2"/>
+                <path d="M308 394c2 13 8 21 18 25" fill="none" stroke="#fff0c4" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+                <path d="M320 350c-2-12 2-21 12-27-1 10 3 16 11 19" fill="#6f7f52" stroke="#4f5d3a" stroke-width="2" stroke-linecap="round"/>
+                <g fill="#ffe6a3">
+                  <path d="M270 350l2 8 8 2-8 2-2 8-2-8-8-2 8-2Z"/><path d="M374 360l1.5 6 6 1.5-6 1.5-1.5 6-1.5-6-6-1.5 6-1.5Z"/><path d="M354 316l1 4 4 1-4 1-1 4-1-4-4-1 4-1Z"/>
+                </g>
+              </g>
+
+              <g>
+                <path d="M58 700c-8-40-2-78 18-112" fill="none" stroke="#5c6b45" stroke-width="4" stroke-linecap="round"/>
+                <path d="M72 640c-18-6-28-18-30-34 18 2 30 12 34 28M66 666c18-8 28-20 30-36-18 4-28 16-32 32" fill="#6f7f52"/>
+                <path d="M574 704c8-34 4-68-10-96" fill="none" stroke="#5c6b45" stroke-width="4" stroke-linecap="round"/>
+                <path d="M564 650c-16-4-26-14-28-28 16 2 26 12 30 24M568 674c16-6 26-16 28-30-16 2-26 12-30 26" fill="#6f7f52"/>
+                <g>
+                  <path d="M88 676h44l-6 30H94Z" fill="#b4552d" stroke="#7f3824" stroke-width="2"/>
+                  <path d="M84 676h52v-6H84Z" fill="#d9a441" stroke="#9a6a28" stroke-width="2"/>
+                  <path d="M100 676c0-12 4-20 10-20s10 8 10 20" fill="#d98e63" stroke="#7f3824" stroke-width="2"/>
+                </g>
+                <g transform="rotate(18 552 690)">
+                  <path d="M540 690h42c6 0 10 4 10 9s-4 9-10 9h-42c-5 0-9-4-9-9s4-9 9-9Z" fill="#d9a441" stroke="#9a6a28" stroke-width="2"/>
+                  <ellipse cx="548" cy="699" rx="8" ry="9" fill="#b4552d" stroke="#7f3824" stroke-width="2"/>
+                </g>
+              </g>
+            </svg>
+            <div class="hero-caption">
+              <span class="caption-kicker">Ляп</span>
+              <span class="caption-text">глина, обжиг, одно зерно красоты</span>
+            </div>
+          </div>
+          <div class="hero-note" aria-hidden="true">
+            <svg viewBox="0 0 70 46" class="hero-note-arrow"><path d="M4 38c14-26 36-32 58-18M54 12l10 8-12 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>слеплено вручную</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about" id="about">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">01 / Что это</p>
+          <h2 class="section-title">Игра про ремесло,<br>которое можно потрогать</h2>
+        </div>
+        <div class="about-grid">
+          <div class="about-copy">
+            <p class="lead">Ляп — глиняный человечек, которого слепили из остатков глины на ярмарке. Три планеты галактики промыслов потеряли зёрна красоты: без них ремёсла вырождаются в штамповку. Ляп отправляется за зёрнами, но у него нет меча, щита и запаса прочности. Есть только тело, которое можно перелепить.</p>
+            <p>Это платформер, где вместо инвентаря — четыре состояния глины. Сухой Ляп прыгает дальше, влажный катится в жёлобах, липкий держится за стены, обожжённый выдерживает удар и вступает в бой. Состояние меняет не только цифры, но и то, как ты смотришь на уровень.</p>
+            <p>Мы делаем уютную соулслайк-игру для детей от 9 лет и их родителей: с честными правилами, тёплой глиной и без наказания за любопытство. Демоверсия — это три планеты, музей-база и ремесленные мини-игры.</p>
+            <blockquote class="pull-quote">Тело — не инвентарь.<br>Тело — интерфейс.</blockquote>
+          </div>
+          <aside class="fact-card">
+            <h3>В двух словах</h3>
+            <dl>
+              <div><dt>Жанр</dt><dd>3D соулслайк-платформер</dd></div>
+              <div><dt>Мир</dt><dd>три планеты промыслов</dd></div>
+              <div><dt>Герой</dt><dd>глиняный Ляп</dd></div>
+              <div><dt>Для кого</dt><dd>дети 9+ и их родители</dd></div>
+              <div><dt>Сейчас</dt><dd>играбельное демо</dd></div>
+            </dl>
+            <p class="fact-note">Без неона, эпика и агрессивного жаргона. С глиной, обжигом и народными промыслами.</p>
+          </aside>
+        </div>
+
+        <div class="mechanics-strip reveal">
+          <article class="mechanic-card">
+            <span class="mechanic-num">01</span>
+            <h3>Тело — интерфейс</h3>
+            <p>Четыре состояния глины меняют прыжок, сцепление, качение и удар. Одно тело — один способ пройти уровень.</p>
+          </article>
+          <article class="mechanic-card">
+            <span class="mechanic-num">02</span>
+            <h3>Ремесло в руках</h3>
+            <p>Сбор узоров, сушка и обжиг. Ошибка не отменяет забег: её можно исправить, пока узор не рассыпался.</p>
+          </article>
+          <article class="mechanic-card">
+            <span class="mechanic-num">03</span>
+            <h3>Музей растёт</h3>
+            <p>От свалки до сада-музея: возвращённые промыслы открывают залы и новые маршруты, приводят мастеров.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section body-lab" id="body">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <p class="eyebrow">02 / Тело — интерфейс</p>
+            <h2 class="section-title">Перелепи себя<br>под задачу</h2>
+          </div>
+          <p class="section-lead">У Ляпа нет меча и инвентаря. Есть четыре состояния глины. Выбери тело — и посмотри, что получится в конкретной ситуации.</p>
+        </div>
+
+        <div class="body-lab-grid">
+          <div class="body-stage-wrap">
+            <div class="stage-topline">
+              <span class="scenario-count" id="scenarioCount">Ситуация 1 из 4</span>
+              <div class="grain-counter" id="grainCounter" role="img" aria-label="Собрано зёрен: 0 из 4">
+                <svg class="grain-counter-icon" aria-hidden="true"><use href="#icon-grain"/></svg>
+                <svg class="grain-counter-icon" aria-hidden="true"><use href="#icon-grain"/></svg>
+                <svg class="grain-counter-icon" aria-hidden="true"><use href="#icon-grain"/></svg>
+                <svg class="grain-counter-icon" aria-hidden="true"><use href="#icon-grain"/></svg>
+                <span class="grain-counter-text" id="grainCounterText">0 / 4</span>
+              </div>
+            </div>
+
+            <div class="body-stage" id="bodyStage" data-scenario="wall" data-state="sticky">
+              <svg viewBox="0 0 720 480" role="img" aria-labelledby="bodySceneTitle bodySceneDesc">
+                <title id="bodySceneTitle">Сцена: зерно на мокрой стене</title>
+                <desc id="bodySceneDesc">Ляп стоит перед мокрой стеной, наверху светится зерно красоты.</desc>
+                <defs>
+                  <linearGradient id="stageSky" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#f7ead3"/><stop offset="1" stop-color="#e7cfae"/>
+                  </linearGradient>
+                  <linearGradient id="stageGround" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#d8a878"/><stop offset="1" stop-color="#b97752"/>
+                  </linearGradient>
+                  <radialGradient id="stageGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0" stop-color="#ffd98a" stop-opacity=".9"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/>
+                  </radialGradient>
+                  <linearGradient id="wallStone" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#8b7a68"/><stop offset="1" stop-color="#5e5045"/>
+                  </linearGradient>
+                  <linearGradient id="gutterClay" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stop-color="#a96a4a"/><stop offset="1" stop-color="#7d4734"/>
+                  </linearGradient>
+                  <filter id="stageSoft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>
+                </defs>
+
+                <rect width="720" height="480" fill="url(#stageSky)"/>
+                <g fill="#b98a62" opacity=".25">
+                  <circle cx="80" cy="90" r="2"/><circle cx="160" cy="60" r="1.5"/><circle cx="300" cy="100" r="2"/><circle cx="430" cy="70" r="1.4"/><circle cx="560" cy="110" r="2"/><circle cx="680" cy="60" r="1.5"/><circle cx="120" cy="190" r="1.3"/><circle cx="640" cy="220" r="1.8"/>
+                </g>
+                <path d="M0 398c120-18 240-10 360 8s240 16 360-6v80H0Z" fill="url(#stageGround)"/>
+                <path d="M0 420c140-12 250-2 360 10s230 8 360-8v58H0Z" fill="#a96546" opacity=".65"/>
+
+                <g class="env env-wall">
+                  <path d="M492 86h176v318H492Z" fill="url(#wallStone)"/>
+                  <g stroke="#3f352d" stroke-opacity=".35" stroke-width="2">
+                    <path d="M492 136h176M492 192h176M492 248h176M492 304h176M492 360h176"/>
+                    <path d="M548 86v50M604 136v56M540 192v56M620 248v56M560 304v56M600 360v44"/>
+                  </g>
+                  <g fill="#c9b79c" opacity=".18"><circle cx="530" cy="160" r="3"/><circle cx="586" cy="222" r="2.2"/><circle cx="638" cy="330" r="2.6"/><circle cx="514" cy="286" r="2"/></g>
+                  <g stroke="#d7e9e4" stroke-width="2.4" stroke-linecap="round" opacity=".65">
+                    <path d="M456 108l-10 26M474 92l-9 24M520 100l-10 26M560 78l-9 24M610 96l-10 26M656 82l-9 24M430 160l-9 24M680 150l-9 24"/>
+                  </g>
+                  <g transform="translate(580 74)">
+                    <circle cx="0" cy="0" r="34" fill="url(#stageGlow)" filter="url(#stageSoft)"/>
+                    <path d="M0-22c12 12 19 23 19 33a19 19 0 1 1-38 0c0-10 7-21 19-33Z" fill="#f2c14e" stroke="#c98a2e" stroke-width="2"/>
+                    <path d="M-6 5c1 8 5 13 11 15" fill="none" stroke="#fff0c4" stroke-width="2.4" stroke-linecap="round"/>
+                  </g>
+                </g>
+
+                <g class="env env-gutter">
+                  <path d="M356 340c64-46 144-64 236-48l70 12v74l-74-12c-84-14-152 2-204 42Z" fill="url(#gutterClay)"/>
+                  <path d="M362 356c62-40 136-54 222-40l66 12" fill="none" stroke="#5c3426" stroke-width="4" opacity=".55"/>
+                  <path d="M370 390c60-30 130-40 210-28l58 10" fill="none" stroke="#e0b088" stroke-width="3" opacity=".5"/>
+                  <g fill="#7d4734" opacity=".6"><circle cx="430" cy="368" r="3"/><circle cx="512" cy="352" r="2.4"/><circle cx="590" cy="362" r="3.2"/></g>
+                  <g transform="translate(646 350)">
+                    <circle cx="0" cy="0" r="30" fill="url(#stageGlow)" filter="url(#stageSoft)"/>
+                    <path d="M0-18c10 10 16 19 16 27a16 16 0 1 1-32 0c0-8 6-17 16-27Z" fill="#f2c14e" stroke="#c98a2e" stroke-width="2"/>
+                  </g>
+                  <g stroke="#d7e9e4" stroke-width="2" stroke-linecap="round" opacity=".5"><path d="M410 120l-8 22M470 100l-7 20M540 132l-8 22M610 96l-7 20"/></g>
+                </g>
+
+                <g class="env env-guard">
+                  <path d="M530 398c-22-52-12-116 32-150 44 34 54 98 32 150Z" fill="#6c5548"/>
+                  <path d="M548 398c-10-38-4-82 14-108 18 26 24 70 14 108Z" fill="#8b6a57"/>
+                  <circle cx="562" cy="250" r="30" fill="#6c5548"/>
+                  <g fill="#f2c14e"><circle cx="552" cy="246" r="4"/><circle cx="572" cy="246" r="4"/></g>
+                  <path d="M548 264c9 6 19 6 28 0" fill="none" stroke="#3f2c24" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M520 320c-26 4-42 18-44 40 20 4 40-4 52-20M604 320c26 4 42 18 44 40-20 4-40-4-52-20" fill="#6c5548"/>
+                  <g transform="translate(662 300)">
+                    <circle cx="0" cy="0" r="30" fill="url(#stageGlow)" filter="url(#stageSoft)"/>
+                    <path d="M0-18c10 10 16 19 16 27a16 16 0 1 1-32 0c0-8 6-17 16-27Z" fill="#f2c14e" stroke="#c98a2e" stroke-width="2"/>
+                  </g>
+                  <g fill="#3f2c24" opacity=".3"><circle cx="506" cy="180" r="3"/><circle cx="620" cy="200" r="2"/><circle cx="596" cy="150" r="2.6"/></g>
+                </g>
+
+                <g class="env env-ledge">
+                  <path d="M0 360h372l-24 38H0Z" fill="#8a5a43"/>
+                  <path d="M500 330h220v68H500Z" fill="#8a5a43"/>
+                  <path d="M0 360c80-10 180-8 300 0" fill="none" stroke="#c08a63" stroke-width="4" opacity=".6"/>
+                  <path d="M500 330c70-8 150-6 220 0" fill="none" stroke="#c08a63" stroke-width="4" opacity=".6"/>
+                  <path d="M372 398c40 8 88 10 128 0v82H372Z" fill="#5c3a2c" opacity=".5"/>
+                  <g transform="translate(612 300)">
+                    <circle cx="0" cy="0" r="30" fill="url(#stageGlow)" filter="url(#stageSoft)"/>
+                    <path d="M0-18c10 10 16 19 16 27a16 16 0 1 1-32 0c0-8 6-17 16-27Z" fill="#f2c14e" stroke="#c98a2e" stroke-width="2"/>
+                  </g>
+                  <g stroke="#8fb9c0" stroke-width="3" stroke-linecap="round" opacity=".55"><path d="M400 440c18-8 34-8 50 0M470 450c16-6 30-6 44 0"/></g>
+                </g>
+
+                <g transform="translate(150 84) scale(.92)">
+                  <g class="lyap-scene" id="lyapScene">
+                  <ellipse cx="160" cy="322" rx="98" ry="11" fill="#6f3a2e" opacity=".25"/>
+                  <path id="lyapBody" d="M160,96C210,88 250,120 262,170C278,200 282,235 272,258C260,305 215,320 160,320C105,320 60,305 48,258C38,235 42,200 58,170C70,120 110,88 160,96Z" fill="var(--lyap-fill,#c97a4e)" stroke="var(--lyap-stroke,#8a4a3a)" stroke-width="3"/>
+                  <path id="lyapBelly" d="M100 210c18-26 38-38 60-38s42 12 60 38c-4 66-24 104-60 105-36-1-56-39-60-105Z" fill="var(--lyap-belly,#d98e63)" opacity=".5"/>
+                  <g class="lyap-deco deco-dry" fill="none" stroke="var(--lyap-crack,#6f3a2e)" stroke-width="2.4" stroke-linecap="round">
+                    <path d="M104 170l16 16-8 14 14 12M214 196l-12 14 8 12M136 270l14-10 10 8M186 282l-10-12 8-10"/>
+                  </g>
+                  <g class="lyap-deco deco-sticky" fill="var(--lyap-drip,#b96943)">
+                    <path d="M92 292c-4 18 2 28 12 30 10-2 14-12 8-24Z"/><path d="M214 282c6 20 0 32-10 34-10-2-14-14-6-26Z"/><path d="M146 308c-2 14 2 22 10 23 8-1 12-9 8-19Z"/>
+                  </g>
+                  <g class="lyap-deco deco-ball">
+                    <ellipse cx="126" cy="168" rx="22" ry="12" fill="#fff8ec" opacity=".55" transform="rotate(-24 126 168)"/>
+                    <ellipse cx="208" cy="244" rx="10" ry="6" fill="#fff8ec" opacity=".25"/>
+                  </g>
+                  <g class="lyap-deco deco-fired" fill="none" stroke="var(--lyap-gold,#d9a441)" stroke-width="2" stroke-linecap="round">
+                    <path d="M110 150l14 18-6 12 16 14M204 180l-12 16 8 12M130 258l18-10 8 10 14-8M188 272l-14-8-8 10"/>
+                  </g>
+                  <g class="lyap-arms">
+                    <path id="armLeft" d="M96 206c-28-14-42-42-34-70" fill="none" stroke="var(--lyap-fill,#c97a4e)" stroke-width="17" stroke-linecap="round"/>
+                    <path id="armRight" d="M224 206c28-14 42-42 34-70" fill="none" stroke="var(--lyap-fill,#c97a4e)" stroke-width="17" stroke-linecap="round"/>
+                    <circle cx="60" cy="132" r="10" fill="var(--lyap-fill,#c97a4e)" stroke="var(--lyap-stroke,#8a4a3a)" stroke-width="2.4"/>
+                    <circle cx="260" cy="132" r="10" fill="var(--lyap-fill,#c97a4e)" stroke="var(--lyap-stroke,#8a4a3a)" stroke-width="2.4"/>
+                  </g>
+                  <g class="lyap-feet">
+                    <ellipse cx="124" cy="316" rx="26" ry="12" fill="var(--lyap-feet,#b96943)" stroke="var(--lyap-stroke,#8a4a3a)" stroke-width="2.4"/>
+                    <ellipse cx="196" cy="316" rx="26" ry="12" fill="var(--lyap-feet,#b96943)" stroke="var(--lyap-stroke,#8a4a3a)" stroke-width="2.4"/>
+                  </g>
+                  <g class="lyap-face">
+                    <g class="face-open">
+                      <ellipse cx="130" cy="184" rx="12" ry="14" fill="#2b1b16"/><ellipse cx="190" cy="184" rx="12" ry="14" fill="#2b1b16"/>
+                      <circle cx="134" cy="179" r="3.6" fill="#fff8ec"/><circle cx="194" cy="179" r="3.6" fill="#fff8ec"/>
+                      <path d="M148 216c8 7 16 7 24 0" fill="none" stroke="#6f3a2e" stroke-width="3.6" stroke-linecap="round"/>
+                    </g>
+                    <g class="face-squint">
+                      <path d="M118 184c8-6 17-6 24 0M178 184c8-6 17-6 24 0" fill="none" stroke="#2b1b16" stroke-width="4" stroke-linecap="round"/>
+                      <path d="M150 216h20" stroke="#6f3a2e" stroke-width="3.6" stroke-linecap="round"/>
+                    </g>
+                    <g class="face-happy">
+                      <path d="M118 184c8-10 17-10 24 0M178 184c8-10 17-10 24 0" fill="none" stroke="#2b1b16" stroke-width="4" stroke-linecap="round"/>
+                      <path d="M146 210c9 10 19 10 28 0" fill="none" stroke="#6f3a2e" stroke-width="3.6" stroke-linecap="round"/>
+                    </g>
+                    <g class="face-stern">
+                      <path d="M116 176l24 6M180 182l24-6" fill="none" stroke="#2b1b16" stroke-width="4" stroke-linecap="round"/>
+                      <ellipse cx="130" cy="188" rx="10" ry="12" fill="#2b1b16"/><ellipse cx="190" cy="188" rx="10" ry="12" fill="#2b1b16"/>
+                      <circle cx="133" cy="184" r="3" fill="#fff8ec"/><circle cx="193" cy="184" r="3" fill="#fff8ec"/>
+                      <path d="M150 218h20" stroke="#6f3a2e" stroke-width="3.6" stroke-linecap="round"/>
+                    </g>
+                    <g class="face-closed">
+                      <path d="M118 184c8 7 17 7 24 0M178 184c8 7 17 7 24 0" fill="none" stroke="#2b1b16" stroke-width="4" stroke-linecap="round"/>
+                      <path d="M146 210c9 8 19 8 28 0" fill="none" stroke="#6f3a2e" stroke-width="3.6" stroke-linecap="round"/>
+                    </g>
+                  </g>
+                  <path class="lyap-tuft" d="M160 96c-4-14 2-24 14-29-2 10 3 17 13 21" fill="var(--lyap-tuft,#b96943)" stroke="var(--lyap-stroke,#8a4a3a)" stroke-width="2.4" stroke-linecap="round"/>
+                  </g>
+                </g>
+              </svg>
+              <div class="stage-hint">Мышь, касание или ← →</div>
+            </div>
+
+            <div class="scenario-copy">
+              <h3 id="scenarioTitle">Зерно на мокрой стене</h3>
+              <p id="scenarioPrompt">Перед Ляпом мокрая стена, зерно красоты прилипло наверху. Дождь усиливается.</p>
+            </div>
+          </div>
+
+          <div class="body-panel">
+            <div class="state-tabs" role="group" aria-label="Состояние глины">
+              <button class="state-tab" type="button" data-state="dry" aria-pressed="false">
+                <span class="state-dot" style="--dot:#c98a5b"></span>
+                <span><strong>Сухая</strong><small>прыжок и лёгкость</small></span>
+              </button>
+              <button class="state-tab is-active" type="button" data-state="sticky" aria-pressed="true">
+                <span class="state-dot" style="--dot:#b46a4a"></span>
+                <span><strong>Липкая</strong><small>стены и выступы</small></span>
+              </button>
+              <button class="state-tab" type="button" data-state="ball" aria-pressed="false">
+                <span class="state-dot" style="--dot:#8a9a7a"></span>
+                <span><strong>Влажный шар</strong><small>жёлоба и скорость</small></span>
+              </button>
+              <button class="state-tab" type="button" data-state="fired" aria-pressed="false">
+                <span class="state-dot" style="--dot:#8f4f39"></span>
+                <span><strong>Обожжённая</strong><small>удар и бой</small></span>
+              </button>
+            </div>
+
+            <div class="state-info" id="stateInfo">
+              <p class="state-kicker">Что теперь можно</p>
+              <h4 id="stateName">Липкая</h4>
+              <p id="stateAbility">Цепляется за мокрые стены, ползёт по выступам и потолку. На гладком полу оставляет следы и тормозит.</p>
+            </div>
+
+            <div class="scenario-result" id="scenarioResult" aria-live="polite">
+              <p class="result-label">Проверка</p>
+              <p class="result-text">Выбери тело — и посмотри, чем закончится ситуация.</p>
+            </div>
+
+            <div class="body-actions">
+              <button class="btn btn-small btn-ghost" type="button" id="bodyReset"><svg class="btn-icon" aria-hidden="true"><use href="#icon-reset"/></svg> Сброс</button>
+              <button class="btn btn-small btn-primary" type="button" id="nextScenario">Следующая ситуация <svg class="btn-icon" aria-hidden="true"><use href="#icon-next"/></svg></button>
+            </div>
+            <p class="keyboard-note">Клавиатура: стрелки переключают состояние глины. Если включено уменьшение движения, переход мгновенный, без плавной анимации.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section pattern-section" id="pattern">
+      <div class="container">
+        <div class="section-head section-head-row pattern-head">
+          <div>
+            <p class="eyebrow">03 / Узор и обжиг</p>
+            <h2 class="section-title">Собери узор в такт</h2>
+          </div>
+          <p class="section-lead">Три штампа, ряд слотов и образец. Каждый верный штамп — один такт. Ошибка — правка: их можно сделать не больше двух.</p>
+        </div>
+
+        <div class="pattern-game" id="patternGame">
+          <div class="pattern-top">
+            <div class="pattern-length" role="group" aria-label="Длина узора">
+              <span class="pattern-label">Длина</span>
+              <button class="chip" type="button" data-length="3" aria-pressed="false">3 такта</button>
+              <button class="chip is-active" type="button" data-length="5" aria-pressed="true">5 тактов</button>
+              <button class="chip" type="button" data-length="7" aria-pressed="false">7 тактов</button>
+            </div>
+            <div class="stars" id="stars" role="img" aria-label="Звёзды: 0 из 3">
+              <svg class="star" aria-hidden="true"><use href="#icon-star"/></svg>
+              <svg class="star" aria-hidden="true"><use href="#icon-star"/></svg>
+              <svg class="star" aria-hidden="true"><use href="#icon-star"/></svg>
+            </div>
+          </div>
+
+          <div class="pattern-sample">
+            <span class="pattern-label">Образец</span>
+            <div class="sample-row" id="sampleRow"></div>
+          </div>
+
+          <div class="pattern-board">
+            <div class="slot-row" id="slotRow" role="list" aria-label="Слоты узора"></div>
+            <div class="beat-row" id="beatRow" aria-hidden="true"></div>
+          </div>
+
+          <div class="stamp-row" id="stampRow">
+            <button class="stamp" type="button" data-stamp="grass" aria-label="Положить травинку">
+              <span class="stamp-icon"><svg aria-hidden="true"><use href="#icon-grass"/></svg></span>
+              <span class="stamp-label">Травинка</span>
+            </button>
+            <button class="stamp" type="button" data-stamp="drop" aria-label="Положить каплю">
+              <span class="stamp-icon"><svg aria-hidden="true"><use href="#icon-drop"/></svg></span>
+              <span class="stamp-label">Капля</span>
+            </button>
+            <button class="stamp" type="button" data-stamp="curl" aria-label="Положить завиток">
+              <span class="stamp-icon"><svg aria-hidden="true"><use href="#icon-curl"/></svg></span>
+              <span class="stamp-label">Завиток</span>
+            </button>
+          </div>
+
+          <div class="pattern-foot">
+            <p class="pattern-status" id="patternStatus" aria-live="polite">Собери узор по образцу. Каждый верный штамп — один такт.</p>
+            <button class="btn btn-small btn-ghost" type="button" id="patternReset"><svg class="btn-icon" aria-hidden="true"><use href="#icon-reset"/></svg> Сброс</button>
+          </div>
+          <p class="pattern-rule">3 звёзды — без ошибок · 2 — одна правка · 1 — две · 3 правки — узор рассыпался</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section toys-section" id="toys">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <p class="eyebrow">04 / Мастерская игрушек</p>
+            <h2 class="section-title">Собери игрушку<br>из трёх частей</h2>
+          </div>
+          <p class="section-lead">Мастерская принимает заказы. Прочитай, в каком стиле нужна фигурка, и выбери голову, туловище и подставку. Детали из разных промыслов не сойдутся.</p>
+        </div>
+
+        <div class="toy-game reveal" id="toyGame">
+          <article class="toy-order" aria-labelledby="toyOrderTitle">
+            <div class="toy-order-top">
+              <p class="toy-order-label">Заказ <span id="toyOrderNum">1</span> из 3</p>
+              <span class="toy-order-palette" id="toyOrderPalette" aria-hidden="true"></span>
+            </div>
+            <h3 class="toy-order-title" id="toyOrderTitle">Хохлома</h3>
+            <p class="toy-order-desc" id="toyOrderDesc">Тёмное дерево, золотые завитки и красные ягоды. Собери все три детали в этом стиле.</p>
+            <ul class="toy-order-list" id="toyOrderList">
+              <li data-part="head"><span class="toy-order-dot"></span>Голова</li>
+              <li data-part="body"><span class="toy-order-dot"></span>Туловище</li>
+              <li data-part="base"><span class="toy-order-dot"></span>Подставка</li>
+            </ul>
+            <p class="toy-order-progress">Принято: <span id="toyDoneCount">0</span> из 3</p>
+          </article>
+
+          <div class="toy-stage-wrap">
+            <div class="toy-stage" id="toyStage" data-state="empty">
+              <svg viewBox="0 0 200 300" role="img" aria-labelledby="toyStageTitle toyStageDesc">
+                <title id="toyStageTitle">Сборка игрушки</title>
+                <desc id="toyStageDesc">Голова, туловище и подставка складываются в одну фигурку.</desc>
+                <ellipse cx="100" cy="263" rx="50" ry="6" fill="rgba(46, 33, 24, 0.12)"/>
+                <g class="toy-ghost">
+                  <path d="M60 10c22 0 36 14 38 34 1 12-4 20-12 24C77 76 68 83 60 84 52 83 43 76 34 68c-8-4-13-12-12-24 2-20 16-34 38-34Z" transform="translate(40 58)" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 6"/>
+                  <path d="M80 138h40l14 94c1 6-3 10-9 10H75c-6 0-10-4-9-10Z" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 6"/>
+                  <ellipse cx="100" cy="250" rx="38" ry="10" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 6"/>
+                </g>
+                <use id="toyStageHead" class="toy-part" x="40" y="58" width="120" height="120"/>
+                <use id="toyStageBody" class="toy-part" x="40" y="130" width="120" height="120"/>
+                <use id="toyStageBase" class="toy-part" x="40" y="220" width="120" height="40"/>
+              </svg>
+              <span class="toy-stamp" id="toyStamp" aria-hidden="true">Принято</span>
+            </div>
+            <p class="toy-stage-note" id="toyStageNote" aria-live="polite">Выбери по одной детали каждого вида.</p>
+          </div>
+
+          <div class="toy-tray">
+            <div class="toy-tray-col">
+              <h4>Голова</h4>
+              <div class="toy-tray-list" role="group" aria-label="Головы">
+                <button class="toy-part-btn" type="button" data-part="head" data-style="khokhloma" aria-pressed="false" aria-label="Голова в стиле хохломы">
+                  <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#toy-head-khokhloma"/></svg>
+                  <span>Хохлома</span>
+                </button>
+                <button class="toy-part-btn" type="button" data-part="head" data-style="gzhel" aria-pressed="false" aria-label="Голова в стиле гжели">
+                  <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#toy-head-gzhel"/></svg>
+                  <span>Гжель</span>
+                </button>
+                <button class="toy-part-btn" type="button" data-part="head" data-style="dymka" aria-pressed="false" aria-label="Голова в стиле дымки">
+                  <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#toy-head-dymka"/></svg>
+                  <span>Дымка</span>
+                </button>
+              </div>
+            </div>
+            <div class="toy-tray-col">
+              <h4>Туловище</h4>
+              <div class="toy-tray-list" role="group" aria-label="Туловища">
+                <button class="toy-part-btn" type="button" data-part="body" data-style="khokhloma" aria-pressed="false" aria-label="Туловище в стиле хохломы">
+                  <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#toy-body-khokhloma"/></svg>
+                  <span>Хохлома</span>
+                </button>
+                <button class="toy-part-btn" type="button" data-part="body" data-style="gzhel" aria-pressed="false" aria-label="Туловище в стиле гжели">
+                  <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#toy-body-gzhel"/></svg>
+                  <span>Гжель</span>
+                </button>
+                <button class="toy-part-btn" type="button" data-part="body" data-style="dymka" aria-pressed="false" aria-label="Туловище в стиле дымки">
+                  <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#toy-body-dymka"/></svg>
+                  <span>Дымка</span>
+                </button>
+              </div>
+            </div>
+            <div class="toy-tray-col">
+              <h4>Подставка</h4>
+              <div class="toy-tray-list" role="group" aria-label="Подставки">
+                <button class="toy-part-btn" type="button" data-part="base" data-style="khokhloma" aria-pressed="false" aria-label="Подставка в стиле хохломы">
+                  <svg viewBox="0 0 120 40" aria-hidden="true"><use href="#toy-base-khokhloma"/></svg>
+                  <span>Хохлома</span>
+                </button>
+                <button class="toy-part-btn" type="button" data-part="base" data-style="gzhel" aria-pressed="false" aria-label="Подставка в стиле гжели">
+                  <svg viewBox="0 0 120 40" aria-hidden="true"><use href="#toy-base-gzhel"/></svg>
+                  <span>Гжель</span>
+                </button>
+                <button class="toy-part-btn" type="button" data-part="base" data-style="dymka" aria-pressed="false" aria-label="Подставка в стиле дымки">
+                  <svg viewBox="0 0 120 40" aria-hidden="true"><use href="#toy-base-dymka"/></svg>
+                  <span>Дымка</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="toy-actions">
+            <button class="btn btn-primary" type="button" id="toyCheck" disabled>
+              <svg class="btn-icon" aria-hidden="true"><use href="#icon-check"/></svg> Проверить заказ
+            </button>
+            <button class="btn btn-ghost btn-small" type="button" id="toyReset">
+              <svg class="btn-icon" aria-hidden="true"><use href="#icon-reset"/></svg> Разобрать
+            </button>
+            <button class="btn btn-primary" type="button" id="toyNext" hidden>
+              Следующий заказ <svg class="btn-icon" aria-hidden="true"><use href="#icon-next"/></svg>
+            </button>
+          </div>
+          <p class="toy-rule">Три заказа — три промысла. Ошибка не закрывает мастерскую: детали можно менять сколько угодно.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section museum-section" id="museum">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <p class="eyebrow">05 / База</p>
+            <h2 class="section-title">От свалки<br>до сада-музея</h2>
+          </div>
+          <p class="section-lead">База растёт вместе с возвращёнными промыслами. Выбери стадию — увидишь, что открывается и зачем это Ляпу.</p>
+        </div>
+
+        <div class="museum-timeline" role="group" aria-label="Стадии музея">
+          <div class="museum-line" aria-hidden="true"></div>
+          <button class="museum-node is-active" type="button" data-stage="0" aria-pressed="true">
+            <span class="museum-dot"></span>
+            <span class="museum-node-num">01</span>
+            <span class="museum-node-title">Свалка</span>
+          </button>
+          <button class="museum-node" type="button" data-stage="1" aria-pressed="false">
+            <span class="museum-dot"></span>
+            <span class="museum-node-num">02</span>
+            <span class="museum-node-title">Мастерская</span>
+          </button>
+          <button class="museum-node" type="button" data-stage="2" aria-pressed="false">
+            <span class="museum-dot"></span>
+            <span class="museum-node-num">03</span>
+            <span class="museum-node-title">Дом ремёсел</span>
+          </button>
+          <button class="museum-node" type="button" data-stage="3" aria-pressed="false">
+            <span class="museum-dot"></span>
+            <span class="museum-node-num">04</span>
+            <span class="museum-node-title">Сад-музей</span>
+          </button>
+        </div>
+
+        <div class="museum-grid">
+          <div class="museum-art" id="museumArt" data-stage="0">
+            <svg viewBox="0 0 640 400" role="img" aria-labelledby="museumArtTitle museumArtDesc">
+              <title id="museumArtTitle">Стадии роста музея-базы</title>
+              <desc id="museumArtDesc">Четыре стадии: свалка, мастерская, дом ремёсел и сад-музей.</desc>
+              <defs>
+                <linearGradient id="museumSky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#f6e7cf"/><stop offset="1" stop-color="#e6cba8"/>
+                </linearGradient>
+                <linearGradient id="museumGround" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#c28a5f"/><stop offset="1" stop-color="#9a5f43"/>
+                </linearGradient>
+                <linearGradient id="museumRoof" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#b4552d"/><stop offset="1" stop-color="#7f3824"/>
+                </linearGradient>
+                <radialGradient id="museumGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0" stop-color="#ffd98a" stop-opacity=".95"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <rect width="640" height="400" fill="url(#museumSky)"/>
+              <circle cx="520" cy="78" r="38" fill="#e8b86a" opacity=".55"/>
+              <g fill="#b98a62" opacity=".2"><circle cx="80" cy="80" r="2"/><circle cx="160" cy="56" r="1.5"/><circle cx="280" cy="92" r="2"/><circle cx="400" cy="60" r="1.4"/><circle cx="600" cy="130" r="1.8"/></g>
+              <path d="M0 310c120-22 230-12 340 8s200 12 300-8v90H0Z" fill="url(#museumGround)"/>
+              <path d="M0 342c120-10 240 0 340 12s210 4 300-12v58H0Z" fill="#7f4a37" opacity=".45"/>
+
+              <g class="museum-scene" data-scene="0">
+                <path d="M96 300c20-48 62-70 116-62 44 6 74 28 86 62Z" fill="#9a7358"/>
+                <g fill="#7d5c47"><ellipse cx="138" cy="292" rx="26" ry="12"/><ellipse cx="196" cy="300" rx="34" ry="14"/><ellipse cx="252" cy="290" rx="20" ry="10"/></g>
+                <g fill="#b98a62"><path d="M154 272l14-18 8 20Z"/><path d="M214 280l16-22 10 24Z"/><path d="M244 274l12-14 8 16Z"/></g>
+                <g stroke="#5e4032" stroke-width="4" stroke-linecap="round"><path d="M350 300V218M400 300V210M450 300V222"/><path d="M340 238h120M344 260h112"/></g>
+                <path d="M330 300h140" stroke="#5e4032" stroke-width="4" stroke-linecap="round"/>
+                <g><path d="M470 300c-4-20 4-34 18-38 14 4 22 18 18 38Z" fill="#6f4a36"/><path d="M488 262c0-14 4-24 10-30 6 8 8 18 6 30" fill="#d9a441"/><path d="M488 250c-8-4-12-10-12-18 8 2 14 6 18 12" fill="#f2c14e"/></g>
+                <g fill="#5e4032" opacity=".55"><circle cx="110" cy="318" r="2"/><circle cx="180" cy="326" r="1.6"/><circle cx="280" cy="318" r="2"/><circle cx="440" cy="326" r="1.5"/></g>
+                <g transform="translate(560 292)"><path d="M-18 0h36l-5 26H-13Z" fill="#8a5a43"/><path d="M-22 0h44v-6h-44Z" fill="#d9a441"/></g>
+              </g>
+
+              <g class="museum-scene" data-scene="1">
+                <path d="M120 300V190h250v110" fill="#c99a6c"/>
+                <path d="M100 196l145-70 145 70Z" fill="url(#museumRoof)"/>
+                <path d="M100 196h290" stroke="#7f3824" stroke-width="5" stroke-linecap="round"/>
+                <g stroke="#7f4a37" stroke-width="8" stroke-linecap="round"><path d="M140 300V196M340 300V196"/></g>
+                <rect x="176" y="222" width="56" height="78" rx="4" fill="#6f4a36"/>
+                <circle cx="220" cy="262" r="3" fill="#d9a441"/>
+                <g fill="#b4552d"><path d="M264 300v-42h46v42Z"/><path d="M264 258c0-14 10-24 23-24s23 10 23 24Z"/></g>
+                <g stroke="#6f4a36" stroke-width="4" stroke-linecap="round"><path d="M380 300V208M380 232h64M380 260h64M380 288h64"/></g>
+                <g fill="#d98e63"><circle cx="408" cy="222" r="10"/><circle cx="432" cy="250" r="8"/><circle cx="404" cy="278" r="9"/></g>
+                <g><path d="M480 300v-58h54v58Z" fill="#8a5a43"/><path d="M474 242h66l-8-18h-50Z" fill="#7f3824"/><path d="M506 300v-32h18v32Z" fill="#5e4032"/><path d="M496 210c-6-14 0-26 12-32 12 6 18 18 12 32" fill="#b98a62"/></g>
+                <g fill="#f4ead8" opacity=".6"><circle cx="498" cy="190" r="8"/><circle cx="520" cy="176" r="10"/><circle cx="542" cy="190" r="7"/></g>
+              </g>
+
+              <g class="museum-scene" data-scene="2">
+                <path d="M120 300V170h250v130" fill="#d6a878"/>
+                <path d="M100 176l145-76 145 76Z" fill="url(#museumRoof)"/>
+                <path d="M112 176h276" stroke="#7f3824" stroke-width="5" stroke-linecap="round"/>
+                <rect x="166" y="206" width="48" height="52" rx="4" fill="#6f4a36"/><path d="M190 206v52M166 232h48" stroke="#d9a441" stroke-width="3"/>
+                <rect x="274" y="206" width="48" height="52" rx="4" fill="#6f4a36"/><path d="M298 206v52M274 232h48" stroke="#d9a441" stroke-width="3"/>
+                <rect x="222" y="246" width="46" height="54" rx="4" fill="#8a5a43"/><circle cx="258" cy="274" r="3" fill="#d9a441"/>
+                <path d="M196 300v-18c0-12 8-20 20-20h28c12 0 20 8 20 20v18Z" fill="#7f4a37"/>
+                <g stroke="#6f4a36" stroke-width="4" stroke-linecap="round"><path d="M400 300V190M400 214h84M400 242h84M400 270h84"/></g>
+                <g fill="#d98e63"><circle cx="432" cy="204" r="9"/><circle cx="460" cy="232" r="11"/><circle cx="430" cy="260" r="8"/></g>
+                <g><path d="M500 300v-54h58v54Z" fill="#8a5a43"/><path d="M494 246h70l-8-18h-54Z" fill="#7f3824"/><path d="M526 300v-28h18v28Z" fill="#5e4032"/></g>
+                <g fill="#6f7f52"><path d="M104 300c-2-24 8-38 28-44-2 18-10 32-28 44Z"/><path d="M118 300c8-18 22-26 40-24-8 16-22 24-40 24Z"/><path d="M560 300c2-24-8-38-28-44 2 18 10 32 28 44Z"/></g>
+                <g fill="#d9a441"><circle cx="142" cy="278" r="4"/><circle cx="164" cy="288" r="3"/><circle cx="548" cy="280" r="4"/></g>
+                <g fill="#f4ead8" opacity=".6"><circle cx="500" cy="180" r="8"/><circle cx="526" cy="166" r="10"/><circle cx="550" cy="180" r="7"/></g>
+              </g>
+
+              <g class="museum-scene" data-scene="3">
+                <path d="M96 300V210c0-8 6-14 14-14h250c8 0 14 6 14 14v90" fill="#e0b586"/>
+                <path d="M80 216l155-82 155 82Z" fill="url(#museumRoof)"/>
+                <path d="M92 216h286" stroke="#7f3824" stroke-width="5" stroke-linecap="round"/>
+                <g fill="#f4ead8"><rect x="130" y="226" width="34" height="74" rx="17"/><rect x="190" y="226" width="34" height="74" rx="17"/><rect x="250" y="226" width="34" height="74" rx="17"/></g>
+                <path d="M124 300h196" stroke="#7f4a37" stroke-width="5" stroke-linecap="round"/>
+                <g><path d="M420 300V206" stroke="#5e4032" stroke-width="12" stroke-linecap="round"/><circle cx="420" cy="180" r="56" fill="#6f7f52"/><circle cx="384" cy="198" r="34" fill="#7d8c5c"/><circle cx="456" cy="198" r="38" fill="#63734a"/><circle cx="420" cy="214" r="30" fill="#6f7f52"/></g>
+                <g fill="#d9a441"><circle cx="398" cy="176" r="4"/><circle cx="438" cy="164" r="3"/><circle cx="458" cy="194" r="4"/><circle cx="404" cy="206" r="3"/></g>
+                <g fill="#b4552d"><circle cx="116" cy="292" r="6"/><circle cx="136" cy="300" r="5"/><circle cx="540" cy="294" r="6"/><circle cx="560" cy="302" r="4"/></g>
+                <g fill="#d98e63"><circle cx="120" cy="282" r="3"/><circle cx="544" cy="284" r="3"/></g>
+                <g fill="#f4ead8" opacity=".75"><circle cx="500" cy="160" r="9"/><circle cx="528" cy="146" r="11"/><circle cx="554" cy="160" r="8"/></g>
+                <g transform="translate(300 300)"><circle cx="0" cy="0" r="26" fill="url(#museumGlow)"/><path d="M0-16c9 9 14 17 14 24a14 14 0 1 1-28 0c0-7 5-15 14-24Z" fill="#f2c14e" stroke="#c98a2e" stroke-width="2"/></g>
+                <g fill="#6f7f52"><path d="M560 300c0-22 10-34 28-38-2 16-10 28-28 38Z"/><path d="M578 300c4-16 16-24 32-22-6 14-18 22-32 22Z"/></g>
+              </g>
+            </svg>
+            <span class="museum-art-label" id="museumArtLabel">01 · Свалка</span>
+          </div>
+
+          <div class="museum-info">
+            <p class="eyebrow" id="museumKicker">Стадия 01</p>
+            <h3 id="museumTitle">Свалка</h3>
+            <p id="museumText">На месте будущего музея — куча битой глины, старая печь и один пустой навес. Здесь Ляп учится держать форму и понимает, что дом можно построить из того, что осталось.</p>
+            <p class="unlock-title">Что открывается</p>
+            <ul class="unlock-list" id="museumUnlocks">
+              <li>Печь-костёр — точка возврата</li>
+              <li>Верстак — первая лепка</li>
+              <li>Пустой зал — место под первое зерно</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section planets-section" id="planets">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <p class="eyebrow">06 / Карта</p>
+            <h2 class="section-title">Три планеты,<br>четыре биома</h2>
+          </div>
+          <p class="section-lead">Наведи курсор на биом или нажми на него — увидишь, как среда меняет глину. Каждая планета ломает привычные правила тела.</p>
+        </div>
+
+        <div class="planets-grid">
+          <div class="planet-cards">
+            <article class="planet-card" data-planet="maloh">
+              <div class="planet-visual">
+                <svg viewBox="0 0 220 220" role="img" aria-label="Планета Малохоль: дождь и мокрое ткачество">
+                  <defs>
+                    <radialGradient id="malohGrad" cx="34%" cy="30%" r="76%"><stop offset="0" stop-color="#a9d8cb"/><stop offset=".58" stop-color="#5b9690"/><stop offset="1" stop-color="#2d5559"/></radialGradient>
+                    <clipPath id="malohClip"><circle cx="110" cy="110" r="66"/></clipPath>
+                  </defs>
+                  <ellipse cx="110" cy="110" rx="94" ry="30" fill="none" stroke="#f4ead8" stroke-opacity=".2" stroke-dasharray="3 7" transform="rotate(-16 110 110)"/>
+                  <circle cx="110" cy="110" r="66" fill="url(#malohGrad)"/>
+                  <g clip-path="url(#malohClip)" stroke="#d8f0e8" stroke-opacity=".6" stroke-width="2.6" stroke-linecap="round">
+                    <path d="M70 72l-10 24M96 58l-9 22M126 72l-10 24M152 58l-9 22M62 112l-10 24M108 106l-9 22M154 104l-10 24M80 148l-9 22M132 148l-10 24"/>
+                  </g>
+                  <circle cx="110" cy="110" r="66" fill="none" stroke="#f4ead8" stroke-opacity=".25"/>
+                  <g fill="#f4ead8" opacity=".55"><circle cx="84" cy="88" r="3"/><circle cx="142" cy="132" r="2.2"/></g>
+                </svg>
+              </div>
+              <div class="planet-copy">
+                <h3>Малохоль</h3>
+                <p class="planet-craft">мокрое ткачество</p>
+                <div class="biome-chips">
+                  <button class="biome-chip is-active" type="button" data-biome="rain" aria-pressed="true">Дождь</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="planet-card" data-planet="lzhega">
+              <div class="planet-visual">
+                <svg viewBox="0 0 220 220" role="img" aria-label="Планета Лжега: жар и гончарный обжиг">
+                  <defs>
+                    <radialGradient id="lzhegaGrad" cx="34%" cy="28%" r="78%"><stop offset="0" stop-color="#f2b36b"/><stop offset=".56" stop-color="#c96b3c"/><stop offset="1" stop-color="#7f2f26"/></radialGradient>
+                    <clipPath id="lzhegaClip"><circle cx="110" cy="110" r="54"/></clipPath>
+                  </defs>
+                  <ellipse cx="110" cy="110" rx="92" ry="26" fill="none" stroke="#f4ead8" stroke-opacity=".2" stroke-dasharray="3 7" transform="rotate(14 110 110)"/>
+                  <circle cx="110" cy="110" r="54" fill="url(#lzhegaGrad)"/>
+                  <g clip-path="url(#lzhegaClip)" fill="none" stroke="#ffd8a6" stroke-opacity=".65" stroke-width="2.2" stroke-linecap="round">
+                    <path d="M78 84l14 16-8 12 15 10M136 88l-9 14 10 10-6 15M112 132l11 8"/>
+                  </g>
+                  <circle cx="110" cy="110" r="54" fill="none" stroke="#f4ead8" stroke-opacity=".25"/>
+                  <g fill="none" stroke="#f2b36b" stroke-opacity=".4" stroke-width="2.4"><path d="M34 110c10-14 20-14 30 0M166 110c10-14 20-14 30 0"/></g>
+                </svg>
+              </div>
+              <div class="planet-copy">
+                <h3>Лжега</h3>
+                <p class="planet-craft">жаркий обжиг</p>
+                <div class="biome-chips">
+                  <button class="biome-chip" type="button" data-biome="heat" aria-pressed="false">Жар</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="planet-card" data-planet="domavyk">
+              <div class="planet-visual">
+                <svg viewBox="0 0 220 220" role="img" aria-label="Планета Домавык: пар и гарь кузниц">
+                  <defs>
+                    <radialGradient id="domavykGrad" cx="34%" cy="30%" r="76%"><stop offset="0" stop-color="#c2a1b1"/><stop offset=".58" stop-color="#7d5c70"/><stop offset="1" stop-color="#443346"/></radialGradient>
+                    <clipPath id="domavykClip"><circle cx="110" cy="110" r="60"/></clipPath>
+                  </defs>
+                  <ellipse cx="110" cy="110" rx="92" ry="28" fill="none" stroke="#f4ead8" stroke-opacity=".2" stroke-dasharray="3 7" transform="rotate(-8 110 110)"/>
+                  <circle cx="110" cy="110" r="60" fill="url(#domavykGrad)"/>
+                  <g clip-path="url(#domavykClip)" fill="none" stroke="#efdce6" stroke-opacity=".6" stroke-width="2.4" stroke-linecap="round">
+                    <path d="M84 90c12-9 24-2 20 10s-18 10-14 22M120 82c11-6 21 0 17 10M94 142c10-5 18 0 16 8"/>
+                  </g>
+                  <g fill="#2b1e2a" opacity=".55"><circle cx="86" cy="124" r="3"/><circle cx="132" cy="128" r="2.4"/><circle cx="118" cy="148" r="2"/><circle cx="146" cy="98" r="2.6"/></g>
+                  <circle cx="110" cy="110" r="60" fill="none" stroke="#f4ead8" stroke-opacity=".25"/>
+                </svg>
+              </div>
+              <div class="planet-copy">
+                <h3>Домавык</h3>
+                <p class="planet-craft">кузница и печь</p>
+                <div class="biome-chips">
+                  <button class="biome-chip" type="button" data-biome="steam" aria-pressed="false">Пар</button>
+                  <button class="biome-chip" type="button" data-biome="soot" aria-pressed="false">Гарь</button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <aside class="biome-panel" id="biomePanel" data-biome="rain" aria-live="polite">
+            <div class="biome-visual" id="biomeVisual" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><use href="#icon-rain"/></svg>
+            </div>
+            <p class="eyebrow" id="biomePlanet">Малохоль · биом</p>
+            <h3 id="biomeName">Дождь</h3>
+            <p id="biomeText">Мелкий тёплый дождь размягчает глину. Сухая трескается, липкая становится ещё цепче, влажный шар набирает скорость в жёлобах.</p>
+            <div class="biome-effect">
+              <span>Глина</span>
+              <strong id="biomeState">Липкая</strong>
+            </div>
+            <button class="btn btn-small btn-primary" type="button" id="biomeTry">Попробовать это тело <svg class="btn-icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+            <p class="biome-note">Кнопка перенесёт к разделу «Тело» и выберет нужное состояние.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section media-section" id="media">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <p class="eyebrow">07 / Медиа</p>
+            <h2 class="section-title">Как это выглядит</h2>
+          </div>
+          <p class="section-lead">Концепт-арт и анимация механики. Это не финальная графика, но играть в демо уже можно. Все иллюстрации нарисованы командой.</p>
+        </div>
+
+        <div class="media-grid">
+          <figure class="media-card media-card-wide">
+            <div class="media-frame">
+              <svg viewBox="0 0 520 320" role="img" aria-label="Анимация: влажный шар Ляпа катится по жёлобу под дождём">
+                <defs>
+                  <linearGradient id="mediaRainSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3c5b5a"/><stop offset="1" stop-color="#223b3e"/></linearGradient>
+                  <linearGradient id="mediaGutter" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a96a4a"/><stop offset="1" stop-color="#6f3f30"/></linearGradient>
+                  <radialGradient id="mediaGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffd98a" stop-opacity=".95"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>
+                </defs>
+                <rect width="520" height="320" fill="url(#mediaRainSky)"/>
+                <g class="anim-rain" stroke="#d7e9e4" stroke-width="2" stroke-linecap="round" opacity=".55">
+                  <path d="M40 20l-6 18M90 50l-6 18M150 16l-6 18M210 44l-6 18M270 20l-6 18M330 48l-6 18M390 18l-6 18M450 46l-6 18M490 22l-6 18M70 100l-6 18M190 96l-6 18M310 104l-6 18M430 98l-6 18"/>
+                </g>
+                <path d="M0 250c100-30 200-20 300 10s160 18 220-6v66H0Z" fill="#4a332d"/>
+                <path d="M30 270c70-50 150-66 240-48l230 42v56H30Z" fill="url(#mediaGutter)"/>
+                <path d="M42 280c70-42 142-54 222-38l210 38" fill="none" stroke="#e0b088" stroke-width="4" opacity=".45"/>
+                <g class="anim-ball">
+                  <circle cx="170" cy="246" r="28" fill="#8a9a7a" stroke="#5f6b4f" stroke-width="3"/>
+                  <ellipse cx="160" cy="234" rx="9" ry="5" fill="#fff8ec" opacity=".55" transform="rotate(-24 160 234)"/>
+                  <circle cx="162" cy="242" r="3" fill="#2b1b16"/><circle cx="178" cy="242" r="3" fill="#2b1b16"/>
+                  <path d="M164 252c5 4 10 4 15 0" fill="none" stroke="#2b1b16" stroke-width="2.4" stroke-linecap="round"/>
+                </g>
+                <g transform="translate(470 212)">
+                  <circle cx="0" cy="0" r="34" fill="url(#mediaGlow)"/>
+                  <path d="M0-18c10 10 16 19 16 27a16 16 0 1 1-32 0c0-8 6-17 16-27Z" fill="#f2c14e" stroke="#c98a2e" stroke-width="2"/>
+                </g>
+                <g fill="#6f7f52"><path d="M60 310c0-20 8-32 24-38-2 16-8 28-24 38Z"/><path d="M76 310c4-14 14-22 28-20-6 12-16 20-28 20Z"/></g>
+              </svg>
+              <span class="media-tag">анимация механики</span>
+            </div>
+            <figcaption><strong>Жёлоба Малохоли</strong><span>Влажный шар катится по узкому жёлобу. Дождь размягчает глину, но не останавливает.</span></figcaption>
+          </figure>
+
+          <figure class="media-card">
+            <div class="media-frame">
+              <svg viewBox="0 0 360 300" role="img" aria-label="Стены Лжеги: липкий Ляп взбирается по горячей стене">
+                <defs>
+                  <linearGradient id="mediaHeatSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a2f2a"/><stop offset="1" stop-color="#2e1d1a"/></linearGradient>
+                  <linearGradient id="mediaHeatWall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b56545"/><stop offset="1" stop-color="#6f3527"/></linearGradient>
+                </defs>
+                <rect width="360" height="300" fill="url(#mediaHeatSky)"/>
+                <path d="M190 40h170v260H190Z" fill="url(#mediaHeatWall)"/>
+                <g stroke="#f2b36b" stroke-opacity=".4" stroke-width="2"><path d="M190 90h170M190 150h170M190 210h170M250 40v50M300 90v60M230 150v60M310 210v90"/></g>
+                <g fill="none" stroke="#f2b36b" stroke-opacity=".45" stroke-width="2.4" stroke-linecap="round"><path d="M60 250c-14-30 10-46 0-76M100 260c-12-26 8-40 0-66M140 252c-10-24 8-38 0-60"/></g>
+                <g transform="translate(224 140) rotate(-8)">
+                  <path d="M0-38c26 0 42 18 44 48 2 32-16 54-44 55-28-1-46-23-44-55 2-30 18-48 44-48Z" fill="#b46a4a" stroke="#7f3824" stroke-width="3"/>
+                  <circle cx="-14" cy="4" r="6" fill="#2b1b16"/><circle cx="14" cy="4" r="6" fill="#2b1b16"/>
+                  <path d="M-10 24c7 5 13 5 20 0" fill="none" stroke="#6f3a2e" stroke-width="2.6" stroke-linecap="round"/>
+                  <path d="M-40 10c-16-10-24-26-20-42M40 10c16-10 24-26 20-42" fill="none" stroke="#b46a4a" stroke-width="10" stroke-linecap="round"/>
+                  <circle cx="-62" cy="-34" r="6" fill="#b46a4a"/><circle cx="62" cy="-34" r="6" fill="#b46a4a"/>
+                  <path d="M-30 50c-4 14 0 22 8 23 8-1 12-9 8-19Z" fill="#b46a4a"/>
+                </g>
+                <g transform="translate(300 64)"><circle cx="0" cy="0" r="24" fill="#ffd98a" opacity=".25"/><path d="M0-14c8 8 13 15 13 21a13 13 0 1 1-26 0c0-6 5-13 13-21Z" fill="#f2c14e"/></g>
+              </svg>
+              <span class="media-tag">концепт</span>
+            </div>
+            <figcaption><strong>Стены Лжеги</strong><span>Липкий Ляп держится за горячий камень. Жар сушит глину быстрее, чем хочется.</span></figcaption>
+          </figure>
+
+          <figure class="media-card">
+            <div class="media-frame">
+              <svg viewBox="0 0 360 300" role="img" aria-label="Гончарный бой: обожжённый Ляп против глиняного стража">
+                <defs>
+                  <linearGradient id="mediaFightSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b1d1a"/><stop offset="1" stop-color="#4a2a22"/></linearGradient>
+                  <radialGradient id="mediaFightGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f2b36b" stop-opacity=".65"/><stop offset="1" stop-color="#f2b36b" stop-opacity="0"/></radialGradient>
+                </defs>
+                <rect width="360" height="300" fill="url(#mediaFightSky)"/>
+                <circle cx="180" cy="180" r="120" fill="url(#mediaFightGlow)"/>
+                <path d="M0 258c80-20 160-14 240 6s90 10 120 0v36H0Z" fill="#5c352a"/>
+                <g transform="translate(252 178)">
+                  <path d="M-50 80c-14-52 0-104 50-120 50 16 64 68 50 120Z" fill="#6c5548"/>
+                  <path d="M-28 80c-8-38 2-76 28-90 26 14 36 52 28 90Z" fill="#8b6a57"/>
+                  <circle cx="0" cy="-28" r="30" fill="#6c5548"/>
+                  <g fill="#f2c14e"><circle cx="-10" cy="-32" r="4"/><circle cx="10" cy="-32" r="4"/></g>
+                  <path d="M-14 -14c9 6 19 6 28 0" fill="none" stroke="#3f2c24" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M-46 20c-24 4-38 18-40 38 18 4 36-4 48-18M46 20c24 4 38 18 40 38-18 4-36-4-48-18" fill="#6c5548"/>
+                </g>
+                <g transform="translate(112 196)">
+                  <ellipse cx="0" cy="66" rx="42" ry="7" fill="#2b1b16" opacity=".5"/>
+                  <path d="M0-52c30 0 48 22 50 58 2 36-18 62-50 63-32-1-52-27-50-63 2-36 20-58 50-58Z" fill="#8f4f39" stroke="#5e2f22" stroke-width="3"/>
+                  <g fill="none" stroke="#d9a441" stroke-width="2"><path d="M-34-20l10 14-6 10 12 9M32-14l-10 12 7 9M-18 34l14-8 6 8 12-6"/></g>
+                  <circle cx="-16" cy="-6" r="5" fill="#2b1b16"/><circle cx="16" cy="-6" r="5" fill="#2b1b16"/>
+                  <path d="M-10 14h20" stroke="#5e2f22" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M-42 4c-18-12-26-30-20-46M42 4c18-12 26-30 20-46" fill="none" stroke="#8f4f39" stroke-width="12" stroke-linecap="round"/>
+                </g>
+                <g fill="#f2c14e"><path d="M180 120l3 9 9 3-9 3-3 9-3-9-9-3 9-3Z"/><path d="M210 96l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/><path d="M146 110l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/></g>
+              </svg>
+              <span class="media-tag">бой</span>
+            </div>
+            <figcaption><strong>Гончарный бой</strong><span>Обожжённый Ляп выдерживает удар и отвечает. Тело становится оружием, но теряет прыжок.</span></figcaption>
+          </figure>
+        </div>
+        <p class="media-note">Иллюстрации и анимация — команда ЛЯ-ПО-ТА, 2026. Сторонних ассетов нет.</p>
+      </div>
+    </section>
+
+    <section class="section lepa-section" id="lepa">
+      <div class="container lepa-grid">
+        <div class="lepa-art" aria-hidden="true">
+          <svg viewBox="0 0 280 300">
+            <defs>
+              <radialGradient id="lepaGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffd98a" stop-opacity=".8"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>
+              <linearGradient id="lepaBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2c14e"/><stop offset="1" stop-color="#d9773f"/></linearGradient>
+            </defs>
+            <circle cx="140" cy="140" r="96" fill="url(#lepaGlow)"/>
+            <path d="M140 38c8 44 20 60 62 66-42 6-54 22-62 66-8-44-20-60-62-66 42-6 54-22 62-66Z" fill="url(#lepaBody)" stroke="#b4552d" stroke-width="3"/>
+            <path d="M140 170c-16 22-16 44 0 62 16-18 16-40 0-62Z" fill="#d9773f" stroke="#b4552d" stroke-width="3"/>
+            <g fill="#2b1b16"><circle cx="120" cy="128" r="5"/><circle cx="160" cy="128" r="5"/></g>
+            <path d="M124 148c10 9 22 9 32 0" fill="none" stroke="#2b1b16" stroke-width="3.4" stroke-linecap="round"/>
+            <path d="M100 112c-14-4-22-14-24-28 14 2 24 10 28 22M180 112c14-4 22-14 24-28-14 2-24 10-28 22" fill="none" stroke="#d9773f" stroke-width="3" stroke-linecap="round"/>
+            <g fill="#fff0c4"><circle cx="72" cy="86" r="3"/><circle cx="208" cy="76" r="2.4"/><circle cx="196" cy="206" r="3"/><circle cx="82" cy="212" r="2.2"/></g>
+          </svg>
+          <span class="lepa-caption">Лепа · искра-проводник</span>
+        </div>
+        <div class="lepa-copy">
+          <p class="eyebrow">Бонус / Голос Лепы</p>
+          <h2 class="section-title">Одна подсказка —<br>три тона</h2>
+          <p>Лепа — искра-проводник, которая летает рядом с Ляпом. В демо можно выбрать, насколько она язвит. Смысл подсказки не меняется — меняется только голос.</p>
+          <div class="tone-switch" role="group" aria-label="Тон подсказок Лепы">
+            <button class="tone-btn" type="button" data-tone="soft" aria-pressed="false">Тише</button>
+            <button class="tone-btn is-active" type="button" data-tone="normal" aria-pressed="true">Как задумано</button>
+            <button class="tone-btn" type="button" data-tone="sharp" aria-pressed="false">Язви</button>
+          </div>
+          <div class="speech-bubble">
+            <p class="speech-label">Лепа говорит</p>
+            <p id="lepaText" aria-live="polite">Стена мокрая. Липким становись — и ползи.</p>
+          </div>
+          <p class="lepa-note">Прямо из документа о характере героини: Лепа не злая, просто у неё закончилось терпение.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section status-section" id="status">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">08 / Статус и команда</p>
+          <h2 class="section-title">Что уже готово,<br>а что в работе</h2>
+        </div>
+
+        <div class="status-grid">
+          <article class="status-card status-now">
+            <span class="status-badge">Сейчас</span>
+            <h3>Играбельное демо</h3>
+            <p>Демо можно пройти от первой печи до первого возвращённого зерна. Это не «скелет»: механики уже соединены в короткий маршрут.</p>
+            <ul class="status-list">
+              <li class="is-done">Четыре состояния глины</li>
+              <li class="is-done">Сбор узоров и обжиг</li>
+              <li class="is-done">Мастерская игрушек: три промысла</li>
+              <li class="is-done">Музей-база: четыре стадии</li>
+              <li class="is-done">Первая планета — Малохоль</li>
+            </ul>
+          </article>
+          <article class="status-card">
+            <span class="status-badge is-work">В работе</span>
+            <h3>Вторая и третья планеты</h3>
+            <p>Лжега и Домавык уже есть на карте, но их уровни ещё собираются. Параллельно — босс-обжиг, звук и баланс состояний.</p>
+            <ul class="status-list">
+              <li class="is-work">Лжега: жар и гончарный страж</li>
+              <li class="is-work">Домавык: пар, гарь и кузница</li>
+              <li class="is-work">Звук и музыка</li>
+              <li class="is-work">Баланс четырёх тел</li>
+            </ul>
+          </article>
+          <article class="status-card">
+            <span class="status-badge is-next">Дальше</span>
+            <h3>Тестирование и полировка</h3>
+            <p>Сначала — тестирование с детьми 9–12 и их родителями. Потом честная демо-версия для фестиваля. Даты релиза нет: сначала правила, потом обещания.</p>
+            <ul class="status-list">
+              <li class="is-next">Тестирование с детьми 9–12</li>
+              <li class="is-next">Полировка управления</li>
+              <li class="is-next">Демо для фестиваля</li>
+              <li class="is-next">Без даты релиза</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="team-head">
+          <h3>Кто лепит</h3>
+          <p>Группа ИСП-25. Учебный проект, который мы делаем как настоящий.</p>
+        </div>
+        <div class="team-grid">
+          <article class="team-card">
+            <div class="team-avatar" style="--avatar:#b4552d">НА</div>
+            <h4>Ананьев Никита</h4>
+            <p class="team-role">Код, нарратив, сборка</p>
+            <p>Отвечает за то, чтобы правила были честными, а мир — тёплым.</p>
+          </article>
+          <article class="team-card">
+            <div class="team-avatar" style="--avatar:#6f7f52">МД</div>
+            <h4>Манонов Довуд</h4>
+            <p class="team-role">Арт, анимация, интерфейсы</p>
+            <p>Лепит Ляпа, планеты и всё, что можно потрогать глазами.</p>
+          </article>
+          <article class="team-card">
+            <div class="team-avatar" style="--avatar:#4e7a72">НГ</div>
+            <h4>Никита Голосов</h4>
+            <p class="team-role">Геймдизайн, механики, оптимизация</p>
+            <p>Собирает механики так, чтобы глина вела себя как глина.</p>
+          </article>
+        </div>
+        <p class="status-note">Мы не обещаем дат, которых нет в материалах. Следите за статусом демо — он обновляется по мере сборки.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="logo logo-footer" href="#top" aria-label="ЛЯ-ПО-ТА, на главную">
+          <span class="logo-mark" aria-hidden="true"></span>
+          <span class="logo-text">ЛЯ-ПО-ТА<small>галактика промыслов</small></span>
+        </a>
+        <p>Красоту не выдают. Её лепят руками.</p>
+        <a class="footer-top-link" href="#body">Потрогать глину <svg class="btn-icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+      </div>
+      <div class="footer-col">
+        <h3>Контакты</h3>
+        <p>Команда ЛЯ-ПО-ТА, группа ИСП-25.</p>
+        <p><a href="mailto:team@lyapota.example">Manonov.dovud@gmail.com</a></p>
+        <p class="footer-small">Демо-почта для практики. Настоящие контакты появятся вместе с демо.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Лицензии и ассеты</h3>
+        <p>Иллюстрации, персонажи и тексты — команда ЛЯ-ПО-ТА, 2026.</p>
+        <p>Шрифты Prata, Golos Text и Caveat — SIL Open Font License 1.1.</p>
+        <p>Сторонних текстур и спрайтов нет: всё нарисовано в SVG вручную.</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 ЛЯ-ПО-ТА · практика, ИСП-25</span>
+      <a href="#top">Наверх ↑</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
